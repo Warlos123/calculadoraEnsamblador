@@ -5,6 +5,7 @@ extern _calcularResta
 extern _calcularMultiplicacion
 extern _calcularCociente
 extern _calcularResiduo
+extern _imprimirResultado
 extern num1
 extern num2
 
@@ -48,6 +49,9 @@ loop_menu:
     mov rdx, 2
     syscall
 
+    mov al, [opcion + 1]
+    cmp al, 10 
+    jne limpiar_buffer
 
     mov al, [opcion]
 
@@ -77,6 +81,13 @@ caso_invalido:
     syscall 
     jmp loop_menu
 
+limpiar_buffer: 
+    mov rax, 0 
+    mov rdi, 0
+    mov rsi, opcion
+    mov rdx, 256
+    syscall
+    jmp caso_invalido
 
 ;SUMA
 caso_1:
@@ -84,10 +95,8 @@ caso_1:
     mov rdi, [num1]
     mov rsi, [num2]
     call _calcularSuma
-    ;mov [resultado], rax  |||| NO es necesario guardar el resultado, pero se puede dejar
     mov rdi, rax
-    ;CALL FUNCION DE IMPRIMIR | QUE SE ENCUENTRA EN funciones.asm
-    ;esto con todas!!
+    call _imprimirResultado
     jmp loop_menu
 
 ;RESTA
@@ -96,7 +105,8 @@ caso_2:
     mov rdi, [num1]
     mov rsi, [num2]
     call _calcularResta
-    mov [resultado], rax
+    mov rdi, rax
+    call _imprimirResultado
     jmp loop_menu
 
 ;MULTIPLICACION
@@ -105,7 +115,8 @@ caso_3:
     mov rdi, [num1]
     mov rsi, [num2]
     call _calcularMultiplicacion
-    mov [resultado], rax
+    mov rdi, rax
+    call _imprimirResultado
     jmp loop_menu
 
 ;COCIENTE
@@ -114,7 +125,8 @@ caso_4:
     mov rdi, [num1]
     mov rsi, [num2]
     call _calcularCociente
-    mov [resultado], rax
+    mov rdi, rax 
+    call _imprimirResultado
     jmp loop_menu
 
 ;RESIDUO
@@ -123,7 +135,8 @@ caso_5:
     mov rdi, [num1]
     mov rsi, [num2]
     call _calcularResiduo
-    mov [resultado], rax
+    mov rdi, rax 
+    call _imprimirResultado
     jmp loop_menu
 
 caso_6:

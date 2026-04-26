@@ -8,6 +8,8 @@ section .data
     text_input2 db "Ingrese el segundo num:", 10
     text_input2_length equ $ - text_input2
 
+    text_resultado db "Resultado: ", 10
+    new_line db 10
 
 section .bss   
     char_leer resb 1
@@ -161,5 +163,51 @@ _calcularResiduo:
     ret
 
 
+global _imprimirResultado
+_imprimirResultado:
+    
+    mov rax, rdi 
+    mov r8, 0 
 
+
+.loop_convertir: 
+
+    xor rdx, rdx 
+    mov rcx, 10
+    div rcx 
+    add dl, '0'
+    push rdx 
+    inc r8
+    
+    cmp rax, 0
+    jne .loop_convertir
+
+    mov rax, 1 
+    mov rdi, 1 
+    mov rsi, text_resultado
+    mov rdx, 11
+    syscall
+
+.loop_imprimir: 
+    cmp r8, 0 
+    je .fin  
+
+    mov rsi, rsp 
+    mov rax, 1
+    mov rdi, 1 
+    mov rdx, 1 
+    syscall
+
+
+    pop rcx
+    dec r8
+    jmp .loop_imprimir
+
+.fin: 
+    mov rax, 1 
+    mov rdi, 1 
+    mov rsi, new_line
+    mov rdx, 1 
+    syscall
+ret 
 
